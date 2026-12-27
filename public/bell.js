@@ -1,0 +1,5 @@
+{const{$:i}=YZ,a=()=>{const n=i("bellw");if(!n)return;const t=YZ.prayers||[],l=s=>`<div class="sw"><span><b>${s.n}</b> &nbsp;<span class="mut">${s.t}</span></span><span style="font-size:14px;font-weight:700;color:${s.next?"var(--tq)":s.passed?"var(--mut)":"var(--ink)"}">${s.next?"الجاي ⏰":s.passed?"فات ✓":"لسه"}</span></div>`;n.innerHTML=`<h2>🔔 الإشعارات</h2>
+ <p class="mut" style="margin:6px 0 14px">دي تنبيهاتك اليومية. فعّلها من إعدادات الإشعارات عشان توصلك والجوال مقفول.</p>
+ <div class="card"><h3>🕐 مواقيت الصلاة النهارده</h3>${t.length?t.map(l).join(""):'<p class="mut">هتظهر أول ما تظبط مكانك في الإعدادات.</p>'}</div>
+ <div class="card"><h3>📿 الأذكار</h3><div class="sw"><span><b>أذكار الصباح</b></span><span class="mut">بعد صلاة الفجر</span></div><div class="sw" style="border:0"><span><b>أذكار المساء</b></span><span class="mut">بعد صلاة العصر</span></div></div>
+ <button class="btn" data-h="notif" style="width:100%;margin-top:4px">⚙️ إعدادات الإشعارات</button>`};addEventListener("hashchange",()=>{(location.hash||"").slice(1)==="bell"&&a()}),(location.hash||"").slice(1)==="bell"&&a()}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بركة يومك</title>
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="apple-mobile-web-app-title" content="بركة يومك"><meta name="robots" content="noindex"><meta name="theme-color" content="#123f52">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script>if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)location.replace('../')</script>
+<style>
+@font-face{font-family:"El Messiri";font-weight:700;src:url(../messiri-arabic.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:"Readex Pro";font-weight:600;src:url(../readex-arabic-600.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#123f52;color:#fff;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#p{position:fixed;top:0;right:0;bottom:0;left:0;font:600 18px/1.4 "Readex Pro",Tahoma,sans-serif}
+#hd{display:flex;align-items:center;gap:10px;padding:10px 16px 6px;font:700 22px/1.3 "El Messiri",sans-serif}#hd img{width:40px;height:40px;border-radius:10px}#hd a{margin-inline-start:auto;color:#fff;font:600 15px/44px "Readex Pro",Tahoma,sans-serif;padding:0 14px;background:#ffffff22;border-radius:12px;text-decoration:none}
+ol{list-style:none;margin:0;padding:0 16px;display:grid;gap:6px}li{display:flex;align-items:center;gap:12px;background:#ffffff1c;border-radius:14px;padding:5px 12px 5px 8px;min-height:50px}
+li>b{width:30px;height:30px;flex:none;border-radius:50%;background:#f3c65f;color:#1b2b30;text-align:center;line-height:30px;font-size:17px}li span{flex:1}li bdi{display:block;font-size:14px;opacity:.85}
+li i{width:40px;height:40px;flex:none;border-radius:11px;background:#fff;display:grid;place-items:center}li svg{width:26px;height:26px;fill:none;stroke:#1b2b30;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#lbl{position:absolute;left:0;right:0;bottom:calc(100% + 6px);text-align:center}
+#lbl b{display:inline-block;background:#f3c65f;color:#1b2b30;border-radius:14px;padding:8px 14px;font:700 20px/1.3 "El Messiri",sans-serif}
+#lbl svg{display:block;width:40px;margin:2px auto 0;fill:none;stroke:#f3c65f;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;animation:h 1s ease-in-out infinite}
+@keyframes h{50%{transform:translateY(-7px)}}
+#bar{position:absolute;left:0;right:0;bottom:0;background:#20252a;border-top:1px solid #ffffff1a;padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between}
+#bar div{width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+#bar svg{width:28px;height:28px;fill:none;stroke:#9aa0a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .hot{background:#f3c65f;position:relative;box-shadow:0 0 0 4px #f3c65f55;animation:g 1.2s ease-in-out infinite}#bar .hot svg{stroke:#1b2b30;width:30px;height:30px}
+@keyframes g{50%{box-shadow:0 0 0 10px #f3c65f22}}
+#o{position:absolute;bottom:calc(96px + env(safe-area-inset-bottom));inset-inline-start:14px;background:#ffffff22;color:#fff;border:0;border-radius:12px;font:600 14px/1.5 "Readex Pro",Tahoma,sans-serif;padding:8px 10px;min-height:44px}
+@media (max-height:620px){li{min-height:42px;padding-top:1px;padding-bottom:1px;font-size:16px}li i{width:34px;height:34px}ol{gap:4px}#lbl b{font-size:17px;padding:6px 12px}}
+@media (prefers-reduced-motion:reduce){#lbl svg,#bar .hot{animation:none}}
+</style></head><body><div id="p"><div id="hd"><img src="../icon-180.png" alt=""><span>نزّل بركة يومك</span><a href="../">رجوع</a></div><ol id="l"></ol><button id="o">مش لاقي الشكل ده؟</button><div id="bar" aria-hidden="true"></div></div>
+<script>
+(function(){var LG=(navigator.language||'ar').split('-')[0].toLowerCase();try{LG=JSON.parse(localStorage.getItem('yz-lg'))||LG}catch(e){}var TT={en:['Install the app','Back','Tap this icon, at the top','Tap this icon, under the arrow','Tap Share','Tap View More','Scroll down a little','Tap Add to Home Screen','Tap Add','Tap the address below first','Tap','below','It is below me, tap there','Can’t find it?'],ur:['ایپ انسٹال کریں','واپس','اوپر یہ نشان دبائیں','تیر کے نیچے یہ نشان دبائیں','Share دبائیں','View More دبائیں','تھوڑا نیچے جائیں','Add to Home Screen دبائیں','Add دبائیں','پہلے نیچے پتہ دبائیں','دبائیں','نیچے','بٹن میرے نیچے ہے','نشان نہیں ملا؟'],hi:['ऐप इंस्टॉल करें','वापस','ऊपर यह निशान दबाएँ','तीर के नीचे यह निशान दबाएँ','Share दबाएँ','View More दबाएँ','थोड़ा नीचे जाएँ','Add to Home Screen दबाएँ','Add दबाएँ','पहले नीचे पता दबाएँ','दबाएँ','नीचे','बटन मेरे नीचे है','निशान नहीं मिला?'],bn:['অ্যাপ ইনস্টল করুন','ফিরুন','উপরে এই চিহ্নে চাপুন','তীরের নিচে এই চিহ্নে চাপুন','Share চাপুন','View More চাপুন','একটু নিচে নামুন','Add to Home Screen চাপুন','Add চাপুন','আগে নিচের ঠিকানায় চাপুন','চাপুন','নিচে','বোতামটি আমার নিচে','চিহ্নটি পাচ্ছেন না?']},AR=['نزّل بركة يومك','رجوع','اضغط الشكل ده، فوق','اضغط الشكل ده، تحت السهم','اضغط «مشاركة»','اضغط «عرض المزيد»','انزل لتحت شوية','اضغط «إضافة إلى الشاشة الرئيسية»','اضغط «إضافة»','اضغط العنوان تحت الأول','اضغط','اللي تحت','الزرار اللي تحتي، انزل بصباعك','مش لاقي الشكل ده؟'],W=LG==='ar'?AR:TT[LG]||TT.en;var NM={"en": "Blessed Day", "ur": "برکت بھرا دن", "hi": "बरकत भरा दिन", "bn": "বরকতময় দিন", "id": "Hari Penuh Berkah", "fil": "Pinagpalang Araw", "tr": "Bereketli Gün", "fr": "Journée Bénie", "es": "Día Bendito", "sw": "Siku Yenye Baraka", "fa": "روز پربرکت", "ne": "बरकतको दिन", "ta": "பரக்கத்தான நாள்", "ml": "അനുഗ്രഹീത ദിനം"},mt=document.querySelector('meta[name=apple-mobile-web-app-title]'),lk=document.querySelector('link[rel=manifest]'),ic=document.querySelector('link[rel=apple-touch-icon]');if(LG!=='ar'){var nk=NM[LG]?LG:'en';document.title=NM[nk];if(mt)mt.content=NM[nk];if(lk)lk.href='../manifest-'+nk+'.json';if(ic&&nk!=='ur'&&nk!=='fa'){ic.href='../icon-en-180.png';var im=document.querySelector('#hd img');if(im)im.src='../icon-en-192.png'}}if(LG!=='ar'){document.documentElement.dir=LG==='ur'?'rtl':'ltr';document.documentElement.lang=LG;document.querySelector('#hd span').textContent=W[0];document.querySelector('#hd a').textContent=W[1];document.getElementById('o').textContent=W[13]}
+var $=function(i){return document.getElementById(i)},u=navigator.userAgent,v=+(/Version\/(\d+)/.exec(u)||[0,0])[1],ar=/^(ar|fa|he|ur)/i.test(navigator.language||'ar'),pad=/iPad|Macintosh/.test(u),
+I={menu:'<path d="M4 7h16M4 12h11M4 17h16"/>',dots:'<g fill="#1b2b30" stroke="none"><circle cx="5" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="19" cy="12" r="2.200"/></g>',share:'<path d="M12 15V3M8 7l4-4 4 4M8 10H5v11h14V10h-3"/>',more:'<circle cx="12" cy="12" r="10"/><path d="M8 10.500l4 4 4-4"/>',down:'<path d="M12 4v16M6 14l6 6 6-6"/>',plus:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',ok:'<path d="M5 13l5 5L19 7"/>'},
+BK={back:'<path d="M15 6l-6 6 6 6"/>',fwd:'<path d="M9 6l6 6-6 6"/>',book:'<path d="M6 4h12v16l-6-3-6 3z"/>',tabs:'<rect x="4" y="4" width="16" height="16" rx="2"/>'},k=0,
+// نصوص «مش لاقي الشكل ده؟»: تحت، ولا فوق، ولا جوه aA
+HINT=LG==='ar'?['علامة المشاركة، دوس هنا','لو الشريط فوق، دوّر على العلامة فوق','لو مالقتهاش، دوس «aA» الأول، وبعدها «مشاركة»']:({en:['Share button, tap here','If the bar is at the top, look up there','Can’t find it? Tap “aA” first, then Share'],ur:['Share بٹن، یہاں دبائیں','اگر بار اوپر ہے تو اوپر دیکھیں','نہ ملے تو پہلے «aA» دبائیں، پھر Share'],hi:['Share बटन, यहाँ दबाएँ','बार ऊपर हो तो ऊपर देखें','न मिले तो पहले «aA», फिर Share'],bn:['Share বোতাম, এখানে চাপুন','বার উপরে থাকলে উপরে দেখুন','না পেলে আগে «aA», তারপর Share']}[LG]||['Share button, tap here','If the bar is at the top, look up there','Tap “aA” first, then Share']);
+function sv(p){return '<svg viewBox="0 0 24 24">'+p+'</svg>'}
+function row(n,i,t,e){return '<li><b>'+n+'</b><span>'+t+(ar||!e?'':'<bdi dir="ltr">'+e+'</bdi>')+'</span><i>'+sv(I[i])+'</i></li>'}
+function draw(){var r=[],n=1,a=function(i,t,e){r.push(row(n++,i,t,e))};
+ a('share',pad?W[2]:W[3]);
+ if(v>=26)a('more',W[5],LG==='ar'&&'View More');else a('down',W[6]);
+ a('plus',W[7],LG==='ar'&&'Add to Home Screen');a('ok',W[8],LG==='ar'&&'Add');$('l').innerHTML=r.join('');
+ if(pad){$('bar').style.display='none';$('o').style.display='none';return}
+ $('bar').innerHTML='<div>'+sv(BK.back)+'</div><div>'+sv(BK.fwd)+'</div><div class="hot"><div id="lbl"><b>'+HINT[k]+'</b><svg viewBox="0 0 60 62"><path d="M30 6V54M10 35L30 55L50 35"/></svg></div>'+sv(I.share)+'</div><div>'+sv(BK.book)+'</div><div>'+sv(BK.tabs)+'</div>'}
+if(LG!=='ar'){var az=document.createElement('a');az.textContent='عربي';az.href='#';az.style.marginInlineStart='auto';$('hd').insertBefore(az,document.querySelector('#hd a'));document.querySelectorAll('#hd a')[1].style.marginInlineStart='0';az.onclick=function(){try{localStorage.setItem('yz-lg','"ar"')}catch(e){}location.reload();return false}}
+$('o').onclick=function(){k=(k+1)%3;draw()};
+draw();
+document.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+})()</script></body></html>
