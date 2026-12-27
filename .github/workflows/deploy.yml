@@ -5,26 +5,26 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  deployments: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set production branch
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Deploy to Pages
         env:
-          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RAW_ACCT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          CLEAN_TOKEN="$(printf '%s' "$RAW_TOKEN" | tr -d '[:space:]')"
+          CLEAN_ACCT="$(printf '%s' "$RAW_ACCT" | tr -d '[:space:]')"
           curl -s -X PATCH \
-            "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/pages/projects/yazan-tatbiq" \
-            -H "Authorization: Bearer ${CF_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLEAN_ACCT}/pages/projects/yazan-tatbiq" \
+            -H "Authorization: Bearer ${CLEAN_TOKEN}" \
             -H "Content-Type: application/json" \
             --data '{"production_branch":"main"}' -o /dev/null || true
-      - name: Deploy to Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=yazan-tatbiq --branch=main --commit-dirty=true
+          export CLOUDFLARE_API_TOKEN="$CLEAN_TOKEN"
+          export CLOUDFLARE_ACCOUNT_ID="$CLEAN_ACCT"
+          npx --yes wrangler@3 pages deploy public --project-name=yazan-tatbiq --branch=main --commit-dirty=true
